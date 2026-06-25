@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hassan Hadiza Kuburat — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0D1B2A;
+      --gold:   #C9A84C;
+      --gold-lt:#E8C96A;
+      --cream:  #FAF7F2;
+      --mid:    #4A5568;
+      --light:  #F0EBE3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6vw;
+      background: rgba(13,27,42,0.96);
+      backdrop-filter: blur(8px);
+    }
+    nav .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--gold); letter-spacing: 0.04em;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: #ccc; text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 10rem 6vw 6rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* Signature: floating gold ring ornament */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 480px; height: 480px;
+      border: 2px solid rgba(201,168,76,0.15);
+      border-radius: 50%;
+      right: 8vw; top: 50%; transform: translateY(-50%);
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 50%;
+      right: calc(8vw + 80px); top: 50%; transform: translateY(-50%);
+    }
+
+    .hero-content { max-width: 700px; position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block;
+      width: 36px; height: 1px; background: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem; color: #8fa0b5;
+      max-width: 520px; margin-bottom: 2.5rem; line-height: 1.75;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 500; font-size: 0.88rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 6vw; }
+
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.6rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 3rem; line-height: 1.15;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--light); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .about-text p { color: var(--mid); line-height: 1.8; margin-bottom: 1rem; }
+
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .stat {
+      border-left: 3px solid var(--gold);
+      padding-left: 1.2rem;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700; color: var(--navy);
+    }
+    .stat-label { font-size: 0.82rem; color: var(--mid); margin-top: 0.2rem; }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--cream); }
+
+    .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+
+    .exp-card {
+      border-left: 3px solid var(--gold);
+      padding: 1.8rem 2rem;
+      background: #fff;
+      box-shadow: 0 2px 20px rgba(13,27,42,0.06);
+      transition: box-shadow 0.2s;
+    }
+    .exp-card:hover { box-shadow: 0 6px 32px rgba(13,27,42,0.12); }
+
+    .exp-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;
+    }
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+    }
+    .exp-dates {
+      font-size: 0.8rem; letter-spacing: 0.1em;
+      color: var(--gold); text-transform: uppercase;
+      background: rgba(201,168,76,0.1);
+      padding: 0.3rem 0.8rem;
+    }
+    .exp-company { color: var(--mid); font-size: 0.92rem; margin-bottom: 1rem; }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .exp-bullets li {
+      color: var(--mid); font-size: 0.93rem; line-height: 1.6;
+      padding-left: 1.2rem; position: relative;
+    }
+    .exp-bullets li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--gold); font-size: 0.8rem;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--navy); }
+    #skills h2 { color: #fff; }
+    #skills .section-label { color: var(--gold-lt); }
+
+    .skills-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    }
+    .skill-group h3 {
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .tag {
+      padding: 0.45rem 1rem;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: #ccc; font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .tag:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.06);
+    }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--light); }
+    .edu-card {
+      display: flex; align-items: flex-start; gap: 2rem;
+      background: #fff; padding: 2rem 2.5rem;
+      box-shadow: 0 2px 20px rgba(13,27,42,0.06);
+      max-width: 700px;
+    }
+    .edu-icon {
+      font-size: 2.5rem; flex-shrink: 0;
+    }
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; margin-bottom: 0.3rem;
+    }
+    .edu-school { color: var(--mid); font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .edu-status {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      color: var(--gold);
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--navy);
+      text-align: center;
+    }
+    #contact h2 { color: #fff; }
+    #contact .section-label { color: var(--gold-lt); }
+    #contact p { color: #8fa0b5; margin-bottom: 2.5rem; max-width: 500px; margin-inline: auto; }
+
+    .contact-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      color: #ccc; font-size: 0.9rem; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--gold); }
+    .contact-item .icon { color: var(--gold); font-size: 1.1rem; }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 2rem;
+      color: #4A5568; font-size: 0.8rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-grid, .skills-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      #hero::before, #hero::after { display: none; }
+      .btn-outline { margin-left: 0; margin-top: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">H. Hadiza Kuburat</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Lagos, Nigeria</div>
+    <h1>Manager.<br><em>Founder.</em><br>Analyst.</h1>
+    <p class="hero-desc">
+      A driven entrepreneur and people leader with hands-on experience running teams,
+      growing brands, and building a jewelry business from the ground up — while
+      pursuing a degree in Political Science.
+    </p>
+    <a href="#experience" class="btn">View My Work</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">About Me</div>
+      <h2>Building things<br>that matter.</h2>
+      <p>
+        I'm Hassan Hadiza Kuburat — a manager, entrepreneur, and aspiring political analyst
+        based in Lagos. I believe in leading with purpose: whether that's running a food
+        business or launching a jewelry brand that helps women feel confident and elevated.
+      </p>
+      <p>
+        With over six years of management experience and a growing entrepreneurial portfolio,
+        I combine business acumen with a passion for data, marketing, and public affairs.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Years of management experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Staff led at Hajiya's Food Center</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Ventures built & led</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2026</div>
+        <div class="stat-label">Expected graduation year</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2>Work Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Manager</div>
+        <div class="exp-dates">2020 – 2026</div>
+      </div>
+      <div class="exp-company">Hajiya's Food Center · Lagos, Nigeria</div>
+      <ul class="exp-bullets">
+        <li>Led and managed a team of 4 staff, fostering excellent customer service and team performance.</li>
+        <li>Drove significant sales growth through effective team leadership and operational oversight.</li>
+        <li>Maintained accurate sales records and financial tracking to support business operations.</li>
+        <li>Conducted interviews and recruited qualified sales staff.</li>
+        <li>Supervised day-to-day activities, ensuring smooth and efficient operations.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div class="exp-role">Founder &amp; CEO</div>
+        <div class="exp-dates">2025 – Present</div>
+      </div>
+      <div class="exp-company">Evritin Jewelry and Accessories · Lagos, Nigeria</div>
+      <ul class="exp-bullets">
+        <li>Founded and grew a successful jewelry brand focused on empowering women through fashion.</li>
+        <li>Managed product sourcing, branding, marketing, and customer relations.</li>
+        <li>Developed business strategy and oversaw all operations of the brand.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2>Skills &amp; Expertise</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Technical Skills</h3>
+      <div class="skill-tags">
+        <span class="tag">Microsoft Excel</span>
+        <span class="tag">Microsoft PowerPoint</span>
+        <span class="tag">Data Analytics</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Professional Skills</h3>
+      <div class="skill-tags">
+        <span class="tag">Marketing</span>
+        <span class="tag">Political Analysis</span>
+        <span class="tag">Staff Management</span>
+        <span class="tag">Financial Record-Keeping</span>
+        <span class="tag">Strategic Planning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <h2>Education</h2>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div>
+      <div class="edu-degree">B.Sc. Political Science</div>
+      <div class="edu-school">Ahmadu Bello University, Zaria, Nigeria</div>
+      <span class="edu-status">Expected 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2>Get In Touch</h2>
+  <p>Open to opportunities, collaborations, and conversations. Don't hesitate to reach out.</p>
+  <div class="contact-links">
+    <a class="contact-item" href="mailto:hadizahassan078@gmail.com">
+      <span class="icon">✉</span> hadizahassan078@gmail.com
+    </a>
+    <a class="contact-item" href="tel:08102823275">
+      <span class="icon">📞</span> 08102823275
+    </a>
+    <span class="contact-item">
+      <span class="icon">📍</span> Lagos, Nigeria
+    </span>
+  </div>
+  <footer>© 2026 Hassan Hadiza Kuburat. All rights reserved.</footer>
+</section>
+
+</body>
+</html>
